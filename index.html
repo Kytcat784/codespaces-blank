@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f8fc" />
+    <title>오답노트 — 틀린 문제를 나만의 실력으로</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#" data-page="dashboard" aria-label="오답노트 홈">
+          <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3.75h7.2L19 8.56v11.69H7a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 4v5h5M9 13h6M9 16.5h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="brand-name">오답노트<span class="brand-period">.</span></span>
+        </a>
+
+        <div class="sidebar-label">학습 메뉴</div>
+        <nav class="main-nav" aria-label="메인 메뉴">
+          <button class="nav-link active" data-page="dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="4" rx="1.5"/><rect x="13.5" y="10.5" width="7" height="10" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/></svg>대시보드</button>
+          <button class="nav-link" data-page="notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h8l4 4v13h-12a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z"/><path d="M14 3.5v5h4.5M8 13h8M8 16.5h8"/></svg>내 오답노트<span class="nav-count" id="noteCount">0</span></button>
+          <button class="nav-link" data-page="review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-13.66 5.66L4 15"/><path d="M4 19v-4h4M4 12.5A8 8 0 0 1 17.66 6.84L20 9"/><path d="M20 5v4h-4"/></svg>오늘의 복습<span class="nav-dot"></span></button>
+        </nav>
+
+        <div class="sidebar-label subject-label">과목별 노트</div>
+        <div class="subject-list" id="subjectList"></div>
+        <button class="add-subject" id="addSubject"><span>＋</span> 과목 추가</button>
+
+        <div class="sidebar-bottom">
+          <div class="streak-card">
+            <div class="streak-icon">✦</div>
+            <div><strong>꾸준함이 실력이 돼요</strong><p>오늘도 한 문제 복습해볼까요?</p></div>
+          </div>
+          <div class="sidebar-profile">
+            <div class="avatar">나</div>
+            <div class="profile-copy"><strong>나의 공부방</strong><span>나만의 페이스로</span></div>
+            <button class="more-btn" aria-label="프로필 메뉴">···</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="mobile-menu icon-button" id="mobileMenu" aria-label="메뉴 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+          <div class="breadcrumb"><span>나의 공부방</span><span class="crumb-divider">/</span><strong id="pageBreadcrumb">대시보드</strong></div>
+          <div class="topbar-actions">
+            <div class="date-pill"><span class="date-spark">✳</span><span id="todayDate"></span></div>
+            <button class="icon-button notification-button" aria-label="알림"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg><i></i></button>
+            <button class="avatar top-avatar" aria-label="내 프로필">나</button>
+          </div>
+        </header>
+
+        <div class="page-wrap">
+          <section class="page-section" id="dashboardPage">
+            <div class="welcome-row">
+              <div>
+                <div class="eyebrow"><span class="eyebrow-line"></span> 오늘도 한 걸음</div>
+                <h1>안녕하세요, <span>오늘도 성장 중이에요</span> <span class="wave">✦</span></h1>
+                <p class="welcome-sub">틀렸던 순간이 실력이 되는 곳, 오늘의 복습을 시작해볼까요?</p>
+              </div>
+              <button class="primary-button" id="openAdd"><span class="plus">＋</span> 오답 기록하기</button>
+            </div>
+
+            <div class="stats-grid">
+              <article class="stat-card">
+                <div class="stat-top"><span>전체 오답</span><span class="stat-icon lilac"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h8l4 4v13h-12a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z"/><path d="M14 3.5v5h4.5M8 13h8M8 16.5h5"/></svg></span></div>
+                <div class="stat-value"><strong id="totalStat">0</strong><span class="stat-unit">문제</span></div>
+                <div class="stat-foot"><span class="stat-neutral">기록한 문제</span><span class="tiny-arrow">↗</span></div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top"><span>오늘 복습</span><span class="stat-icon peach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-13.66 5.66L4 15"/><path d="M4 19v-4h4M4 12.5A8 8 0 0 1 17.66 6.84L20 9"/><path d="M20 5v4h-4"/></svg></span></div>
+                <div class="stat-value"><strong id="dueStat">0</strong><span class="stat-unit">문제</span></div>
+                <div class="stat-foot"><span class="stat-positive"><span>●</span> 복습할 문제</span><button class="text-action" data-page="review">바로 복습하기 <span>→</span></button></div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top"><span>이번 주 학습</span><span class="stat-icon mint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V12M10 19.5V5M16 19.5v-9M22 19.5V8"/></svg></span></div>
+                <div class="stat-value"><strong id="weekStat">0</strong><span class="stat-unit">회</span></div>
+                <div class="stat-foot"><span class="stat-neutral">복습 완료</span><span class="tiny-arrow">↗</span></div>
+              </article>
+            </div>
+
+            <div class="content-grid">
+              <section class="panel review-panel">
+                <div class="panel-heading">
+                  <div><div class="panel-kicker">READY TO REVIEW</div><h2>오늘의 복습 <span class="heading-count" id="reviewCount">0</span></h2></div>
+                  <button class="subtle-link" data-page="review">전체 보기 <span>→</span></button>
+                </div>
+                <div class="review-empty" id="reviewEmpty">
+                  <div class="empty-illustration"><span class="empty-orbit orbit-one"></span><span class="empty-orbit orbit-two"></span><span class="empty-paper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h8l4 4v13h-12a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z"/><path d="M14 3.5v5h4.5M8 13h8M8 16.5h5"/></svg></span><i class="spark spark-a">✦</i><i class="spark spark-b">✳</i></div>
+                  <h3>복습할 오답이 아직 없어요</h3>
+                  <p>틀린 문제를 기록하면<br class="mobile-only"> 이곳에서 다시 만날 수 있어요.</p>
+                  <button class="outline-button" id="emptyAdd">첫 오답 기록하기 <span>→</span></button>
+                </div>
+                <div class="review-preview" id="reviewPreview"></div>
+              </section>
+
+              <section class="panel activity-panel">
+                <div class="panel-heading">
+                  <div><div class="panel-kicker">YOUR CONSISTENCY</div><h2>학습 활동</h2></div>
+                  <span class="period-label">최근 7일</span>
+                </div>
+                <div class="activity-summary"><strong id="activityTotal">0</strong><span>문제를 복습했어요</span><span class="activity-flower">✳</span></div>
+                <div class="chart" id="activityChart" aria-label="최근 7일 학습 활동 그래프"></div>
+                <div class="chart-days" id="chartDays"></div>
+                <div class="chart-foot"><span class="chart-legend"></span>복습 완료</div>
+              </section>
+            </div>
+
+            <section class="panel recent-panel">
+              <div class="panel-heading recent-heading">
+                <div><div class="panel-kicker">YOUR NOTES</div><h2>최근 기록한 오답</h2></div>
+                <button class="subtle-link" data-page="notes">모든 오답 보기 <span>→</span></button>
+              </div>
+              <div class="recent-table-wrap">
+                <table class="notes-table">
+                  <thead><tr><th>문제</th><th>과목</th><th>기록일</th><th>복습 상태</th><th></th></tr></thead>
+                  <tbody id="recentRows"></tbody>
+                </table>
+                <div class="table-empty" id="recentEmpty"><span class="mini-empty-icon">✎</span><span>아직 기록한 오답이 없어요. 첫 문제를 추가해보세요!</span></div>
+              </div>
+            </section>
+            <footer class="page-footer"><span>천천히, 하지만 꾸준히.</span><span>당신의 성장을 응원해요 <b>♥</b></span></footer>
+          </section>
+
+          <section class="page-section hidden" id="notesPage">
+            <div class="welcome-row compact-welcome">
+              <div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR COLLECTION</div><h1>내 오답노트</h1><p class="welcome-sub">틀린 문제를 다시 만나고, 확실한 내 것으로 만들어요.</p></div>
+              <button class="primary-button" id="notesAdd"><span class="plus">＋</span> 오답 기록하기</button>
+            </div>
+            <div class="notes-toolbar">
+              <div class="filter-tabs" id="noteFilters"><button class="filter-tab active" data-filter="all">전체 <span id="allFilterCount">0</span></button><button class="filter-tab" data-filter="due">복습 예정 <span id="dueFilterCount">0</span></button><button class="filter-tab" data-filter="mastered">완전히 이해했어요</button></div>
+              <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg><input id="noteSearch" type="search" placeholder="문제 검색하기..." aria-label="문제 검색하기" /></label>
+            </div>
+            <div class="notes-list" id="notesList"></div>
+            <div class="page-footer"><span>천천히, 하지만 꾸준히.</span><span>당신의 성장을 응원해요 <b>♥</b></span></div>
+          </section>
+
+          <section class="page-section hidden" id="reviewPage">
+            <div class="welcome-row compact-welcome">
+              <div><div class="eyebrow"><span class="eyebrow-line"></span> A LITTLE REVIEW GOES A LONG WAY</div><h1>오늘의 복습</h1><p class="welcome-sub">다시 풀어보며 오래 기억할 수 있도록 정리해봐요.</p></div>
+              <button class="outline-button back-button" data-page="dashboard">← 대시보드로</button>
+            </div>
+            <div class="review-session" id="reviewSession"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <div class="modal-backdrop hidden" id="noteModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <form class="modal-card" id="noteForm">
+        <div class="modal-top"><div><div class="panel-kicker">ONE STEP CLOSER</div><h2 id="modalTitle">오답 기록하기</h2></div><button type="button" class="modal-close" id="closeModal" aria-label="닫기">×</button></div>
+        <p class="modal-description">틀린 문제를 기록해두면 다음엔 꼭 맞힐 수 있어요.</p>
+        <label class="form-label" for="questionInput">문제 <span>*</span></label>
+        <textarea id="questionInput" rows="3" placeholder="틀렸던 문제를 적어주세요" required maxlength="500"></textarea>
+        <div class="form-row">
+          <div class="form-field"><label class="form-label" for="subjectInput">과목 <span>*</span></label><div class="select-wrap"><select id="subjectInput" required></select><span>⌄</span></div></div>
+          <div class="form-field"><label class="form-label" for="topicInput">단원 / 키워드</label><input id="topicInput" type="text" placeholder="예: 미분법" maxlength="60" /></div>
+        </div>
+        <label class="form-label" for="answerInput">정답 / 해설</label>
+        <textarea id="answerInput" rows="3" placeholder="정답이나 기억할 내용을 적어주세요" maxlength="1000"></textarea>
+        <div class="modal-actions"><button type="button" class="cancel-button" id="cancelModal">취소</button><button type="submit" class="primary-button"><span class="plus">＋</span> 오답 저장하기</button></div>
+      </form>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
